@@ -10,7 +10,6 @@ import consulo.document.util.TextRange;
 import consulo.handlebars.localize.HbLocalize;
 import consulo.language.editor.FileModificationService;
 import consulo.language.editor.intention.SyntheticIntentionAction;
-import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiWhiteSpace;
@@ -81,7 +80,7 @@ class HbBlockMismatchFix implements SyntheticIntentionAction {
         }
 
         HbPath path = PsiTreeUtil.findChildOfType(targetBlockMustache, HbPath.class);
-        Document document = PsiDocumentManager.getInstance(project).getDocument(file);
+        Document document = file.getFileDocument();
         if (path != null && document != null) {
             TextRange textRange = path.getTextRange();
             document.replaceString(textRange.getStartOffset(), textRange.getEndOffset(), myCorrectedName);
